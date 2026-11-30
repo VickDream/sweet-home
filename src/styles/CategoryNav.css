@@ -1,0 +1,151 @@
+/* ==========================================================================
+   CategoryNav.css — barra de categorías sticky con indicador animado
+   ========================================================================== */
+
+.category-nav {
+  position: sticky;
+  top: var(--header-h);
+  z-index: 30;
+  padding-block: var(--space-2);
+  backdrop-filter: saturate(1.4) blur(14px);
+  -webkit-backdrop-filter: saturate(1.4) blur(14px);
+  background: linear-gradient(180deg, rgba(251, 243, 234, 0.94) 0%, rgba(251, 243, 234, 0.78) 100%);
+  border-bottom: 1px solid rgba(220, 197, 176, 0.5);
+}
+
+.category-nav__scroller {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  width: 100%;
+  max-width: var(--layout-max);
+  margin-inline: auto;
+  padding: var(--space-2) var(--layout-gutter);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+}
+
+.category-nav__scroller::-webkit-scrollbar {
+  display: none;
+}
+
+/* Píldora que viaja entre categorías (dimensiones las dicta Framer Motion) */
+.category-nav__indicator {
+  position: absolute;
+  top: var(--space-2);
+  left: 0;
+  height: calc(100% - var(--space-2) * 2);
+  border-radius: var(--radius-pill);
+  background: var(--gradient-accent);
+  box-shadow:
+    0 10px 20px -12px rgba(168, 68, 47, 0.8),
+    var(--shadow-inset);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.category-nav__pill {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex: 0 0 auto;
+  height: 44px;
+  padding-inline: var(--space-4);
+  border-radius: var(--radius-pill);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  color: var(--color-ink);
+  white-space: nowrap;
+  transition:
+    color var(--dur-fast) linear,
+    background-color var(--dur-fast) linear;
+}
+
+.category-nav__pill:hover {
+  color: var(--color-ink-strong);
+  background: rgba(255, 253, 249, 0.7);
+}
+
+.category-nav__pill[data-active='true'] {
+  color: var(--color-ink-inverse);
+}
+
+.category-nav__pill[data-active='true']:hover {
+  background: transparent;
+}
+
+.category-nav__icon {
+  display: grid;
+  place-items: center;
+  transition: transform var(--dur-base) var(--ease-spring);
+}
+
+.category-nav__pill[data-active='true'] .category-nav__icon {
+  transform: scale(1.08) rotate(-6deg);
+}
+
+.category-nav__label {
+  letter-spacing: var(--tracking-base);
+}
+
+.category-nav__count {
+  display: inline-grid;
+  place-items: center;
+  min-width: 20px;
+  height: 20px;
+  padding-inline: 5px;
+  margin-left: 2px;
+  border-radius: var(--radius-pill);
+  font-size: var(--text-2xs);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-ink-inverse);
+  background: var(--color-accent);
+  box-shadow: 0 0 0 2px rgba(251, 243, 234, 0.9);
+}
+
+.category-nav__pill[data-active='true'] .category-nav__count {
+  color: var(--color-accent-ink);
+  background: #fff8f2;
+  box-shadow: none;
+}
+
+@media (max-width: 640px) {
+  .category-nav__scroller {
+    gap: 2px;
+    padding-inline: var(--space-3);
+  }
+
+  .category-nav__pill {
+    height: 40px;
+    padding-inline: var(--space-3);
+    font-size: var(--text-xs);
+  }
+
+  .category-nav__pill .category-nav__label {
+    max-width: 92px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .category-nav__count {
+    position: absolute;
+    top: 2px;
+    right: 2px;
+    min-width: 16px;
+    height: 16px;
+    font-size: 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .category-nav__pill[data-active='true'] .category-nav__icon {
+    transform: none;
+  }
+}

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400" role="img">
+<defs>
+    <radialGradient id="bg" cx="50%" cy="38%" r="72%">
+      <stop offset="0%" stop-color="#F3E3D2"/>
+      <stop offset="100%" stop-color="#DDBB9A"/>
+    </radialGradient>
+  </defs>
+  <rect width="400" height="400" rx="0" fill="url(#bg)"/>
+  <circle cx="200" cy="196" r="150" fill="#ffffff" opacity="0.35"/>
+  <circle cx="200" cy="196" r="150" fill="none" stroke="#ffffff" stroke-opacity="0.5" stroke-width="2"/>
+  <ellipse cx="200" cy="338" rx="92" ry="14" fill="#000" opacity="0.07"/>
+  <path d="M168 118c-12-14 10-20 0-36" stroke="#C9A88B" stroke-width="7" stroke-linecap="round" fill="none" opacity="0.8">
+    <animate attributeName="opacity" values="0.15;0.8;0.15" dur="3.4s" begin="0s" repeatCount="indefinite"/>
+  </path><path d="M200 118c-12-14 10-20 0-36" stroke="#C9A88B" stroke-width="7" stroke-linecap="round" fill="none" opacity="0.8">
+    <animate attributeName="opacity" values="0.15;0.8;0.15" dur="3.4s" begin="0.9s" repeatCount="indefinite"/>
+  </path><path d="M232 118c-12-14 10-20 0-36" stroke="#C9A88B" stroke-width="7" stroke-linecap="round" fill="none" opacity="0.8">
+    <animate attributeName="opacity" values="0.15;0.8;0.15" dur="3.4s" begin="1.7s" repeatCount="indefinite"/>
+  </path>
+  <path d="M270 190h12a24 24 0 0 1 0 48h-7" fill="none" stroke="#E6CDB4" stroke-width="14" stroke-linecap="round"/>
+  <path d="M120 174h160l-12 116a32 32 0 0 1-32 28h-72a32 32 0 0 1-32-28z" fill="#FFFDF8" stroke="#E6CDB4" stroke-width="4"/>
+  <path d="M128 194h144l-3 22c-26 12-54-8-80 0s-46 4-60-2z" fill="#C98E5C"/>
+  <ellipse cx="200" cy="175" rx="80" ry="18" fill="#F7E3CD"/>
+  <path d="M200 154c24 12 24 36 0 46-24-10-24-34 0-46z" fill="#B4733F" opacity="0.85"/>
+  <path d="M200 160c15 9 15 25 0 34-15-9-15-25 0-34z" fill="#FFF6EC" opacity="0.95"/>
+  <path d="M152 242c28 14 68-10 96 0" stroke="#E6CDB4" stroke-width="7" fill="none" stroke-linecap="round" opacity="0.9"/>
+  <ellipse cx="200" cy="324" rx="58" ry="11" fill="#FFF6EC"/>
+
+</svg>

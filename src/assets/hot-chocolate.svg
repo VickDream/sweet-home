@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400" role="img">
+<defs>
+    <radialGradient id="bg" cx="50%" cy="38%" r="72%">
+      <stop offset="0%" stop-color="#F5E0D8"/>
+      <stop offset="100%" stop-color="#DFB9AE"/>
+    </radialGradient>
+  </defs>
+  <rect width="400" height="400" rx="0" fill="url(#bg)"/>
+  <circle cx="200" cy="196" r="150" fill="#ffffff" opacity="0.35"/>
+  <circle cx="200" cy="196" r="150" fill="none" stroke="#ffffff" stroke-opacity="0.5" stroke-width="2"/>
+  <ellipse cx="200" cy="338" rx="90" ry="14" fill="#000" opacity="0.07"/>
+  <path d="M172 118c-12-14 10-20 0-36" stroke="#C9A88B" stroke-width="7" stroke-linecap="round" fill="none" opacity="0.8">
+    <animate attributeName="opacity" values="0.15;0.8;0.15" dur="3.4s" begin="0.2s" repeatCount="indefinite"/>
+  </path><path d="M206 118c-12-14 10-20 0-36" stroke="#C9A88B" stroke-width="7" stroke-linecap="round" fill="none" opacity="0.8">
+    <animate attributeName="opacity" values="0.15;0.8;0.15" dur="3.4s" begin="1s" repeatCount="indefinite"/>
+  </path><path d="M238 118c-12-14 10-20 0-36" stroke="#C9A88B" stroke-width="7" stroke-linecap="round" fill="none" opacity="0.8">
+    <animate attributeName="opacity" values="0.15;0.8;0.15" dur="3.4s" begin="1.8s" repeatCount="indefinite"/>
+  </path>
+  <path d="M270 176h14a24 24 0 0 1 0 48h-8" fill="none" stroke="#C4455F" stroke-width="16" stroke-linecap="round"/>
+  <path d="M118 182h164l-12 108a32 32 0 0 1-32 28h-76a32 32 0 0 1-32-28z" fill="#C4455F"/>
+  <path d="M124 196h152l-4 26c-28 10-58-6-86 2s-48 4-62-2z" fill="#4A2A1C"/>
+  <ellipse cx="200" cy="183" rx="82" ry="18" fill="#6E3F28"/>
+  <ellipse cx="200" cy="181" rx="64" ry="13" fill="#4A2A1C"/>
+  <g fill="#FFFFFF">
+    <rect x="168" y="132" width="34" height="34" rx="8" transform="rotate(-18 185 149)"/>
+    <rect x="206" y="136" width="30" height="30" rx="8" transform="rotate(14 221 151)"/>
+  </g>
+  <path d="M170 146h26M206 148h22" stroke="#F7E3CD" stroke-width="4" stroke-linecap="round"/>
+  <path d="M154 242c30 14 66-8 92 0" stroke="#F7E3CD" stroke-width="8" fill="none" stroke-linecap="round" opacity="0.7"/>
+  <ellipse cx="200" cy="324" rx="56" ry="11" fill="#FFF6EC"/>
+
+</svg>

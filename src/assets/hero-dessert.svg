@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400" role="img">
+
+  <defs>
+    <radialGradient id="hb" cx="50%" cy="40%" r="72%">
+      <stop offset="0%" stop-color="#FDEBDA"/>
+      <stop offset="100%" stop-color="#EFC9AE"/>
+    </radialGradient>
+  </defs>
+  <circle cx="200" cy="200" r="200" fill="url(#hb)"/>
+  <circle cx="200" cy="200" r="158" fill="#ffffff" opacity="0.45"/>
+
+  <!-- taza al fondo -->
+  <ellipse cx="284" cy="300" rx="72" ry="14" fill="#000" opacity="0.06"/>
+  <path d="M322 208h10a20 20 0 0 1 0 40h-6" fill="none" stroke="#E6CDB4" stroke-width="12" stroke-linecap="round"/>
+  <path d="M196 196h116l-10 82a26 26 0 0 1-26 24h-44a26 26 0 0 1-26-24z" fill="#FFFDF8" stroke="#E6CDB4" stroke-width="3"/>
+  <ellipse cx="254" cy="197" rx="58" ry="13" fill="#F7E3CD"/>
+  <ellipse cx="254" cy="196" rx="44" ry="9" fill="#B4733F" opacity="0.8"/>
+  <path d="M254 180c14 8 14 22 0 28-14-6-14-20 0-28z" fill="#FFF6EC" opacity="0.9"/>
+  <path d="M212 128c-10-14 6-20 0-32M254 122c-10-14 6-20 0-32" stroke="#C9A88B" stroke-width="6" stroke-linecap="round" fill="none" opacity="0.55"/>
+
+  <!-- plato -->
+  <ellipse cx="168" cy="310" rx="132" ry="26" fill="#FFFFFF"/>
+  <ellipse cx="168" cy="306" rx="114" ry="20" fill="#F7E8DA"/>
+
+  <!-- rebanada de pastel -->
+  <path d="M96 246h140v48a12 12 0 0 1-12 12H108a12 12 0 0 1-12-12z" fill="#4A2A1C"/>
+  <path d="M96 246h140v14c-22 10-40-6-62 0s-42 4-58-2z" fill="#6E3F28"/>
+  <path d="M96 278h140v10c-24 8-44-4-66 2s-48 2-66-4z" fill="#FFF6EC"/>
+  <path d="M96 246h140v8c-26 6-48-6-70 0s-46 4-64-2z" fill="#D99246"/>
+  <path d="M116 230c0-10 8-16 16-16s16 6 16 16v18h-32z" fill="#C4455F"/>
+  <path d="M160 222c0-12 10-20 20-20s20 8 20 20v26h-40z" fill="#96293F"/>
+  <path d="M210 232c0-8 7-14 14-14s14 6 14 14v16h-28z" fill="#C4455F"/>
+  <path d="M138 212c6-8 16-8 22 0" stroke="#7DB39F" stroke-width="4" fill="none" stroke-linecap="round"/>
+
+  <!-- bayas sueltas -->
+  <circle cx="78" cy="294" r="11" fill="#C4455F"/>
+  <circle cx="266" cy="300" r="9" fill="#96293F"/>
+  <path d="M72 264c10-8 22-6 28 4-10 8-22 6-28-4z" fill="#7DB39F"/>
+  <g fill="#FFF6EC"><circle cx="58" cy="156" r="7" opacity="0.85"/><circle cx="344" cy="132" r="6" opacity="0.75"/><circle cx="92" cy="96" r="5" opacity="0.7"/></g>
+
+</svg>
