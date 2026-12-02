@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
-import { store, contact } from '../config/store.config.js'
+import { store, contact, branding } from '../config/store.config.js'
 import { formatCurrency } from '../utils/format.js'
 import { useLockBodyScroll } from '../hooks/useLockBodyScroll.js'
 import { Icon } from './Icons.jsx'
@@ -123,11 +123,17 @@ function CartPanel({ cart, onClose, sheetOpen }) {
         {items.length === 0 ? (
           <div className="cart__empty">
             <span className="cart__empty-art" aria-hidden="true">
-              <Icon name="cake" size={40} strokeWidth={1.4} />
+              <img
+                src={branding.heroImage}
+                alt=""
+                className="cart__empty-img"
+                width="64"
+                height="64"
+              />
             </span>
             <h3 className="cart__empty-title">Tu pedido empieza con algo dulce</h3>
             <p className="cart__empty-text">
-              Explora el menú, personaliza tus favoritos y envíanos el pedido por WhatsApp. Pagas al
+              Explora el menú, personaliza tus favoritos y confirma tu pedido. Pagas al
               recibir.
             </p>
             <button type="button" className="btn btn--primary" onClick={onClose}>
@@ -289,7 +295,7 @@ function CartPanel({ cart, onClose, sheetOpen }) {
                     rel="noopener noreferrer"
                   >
                     <Icon name="whatsapp" size={20} />
-                    Abrir WhatsApp
+                    Enviar mensaje
                   </a>
                   <button type="button" className="cart__link cart__link--center" onClick={onClose}>
                     Seguir viendo el menú
@@ -305,7 +311,7 @@ function CartPanel({ cart, onClose, sheetOpen }) {
                   </div>
                   <button type="button" className="btn btn--wa btn--lg btn--block" onClick={handleCheckout}>
                     <Icon name="whatsapp" size={20} />
-                    Enviar pedido por WhatsApp
+                    Confirmar pedido
                   </button>
                   <p className="cart__footer-hint">
                     {showErrors && !isDraftValid

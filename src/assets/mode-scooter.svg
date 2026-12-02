@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <defs>
+    <radialGradient id="scooterBg" cx="50%" cy="40%" r="60%">
+      <stop offset="0%" stop-color="#FDF3E8"/>
+      <stop offset="100%" stop-color="#EEDAC5"/>
+    </radialGradient>
+  </defs>
+  <circle cx="60" cy="60" r="54" fill="url(#scooterBg)"/>
+  <ellipse cx="60" cy="98" rx="38" ry="7" fill="#3E2415" opacity="0.12"/>
+  <!-- Ruedas -->
+  <circle cx="38" cy="84" r="14" fill="#3E2415"/>
+  <circle cx="38" cy="84" r="7" fill="#FFFDF8"/>
+  <circle cx="84" cy="84" r="14" fill="#3E2415"/>
+  <circle cx="84" cy="84" r="7" fill="#FFFDF8"/>
+  <!-- Chasis y cuerpo scooter -->
+  <path d="M38 84h24l12-34h-8" fill="none" stroke="#B94A5B" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M46 76h26c4 0 7-3 8-7l4-16" fill="none" stroke="#E8836B" stroke-width="4" stroke-linecap="round"/>
+  <path d="M68 46h16" stroke="#3E2415" stroke-width="4" stroke-linecap="round"/>
+  <!-- Caja de reparto trasera -->
+  <rect x="24" y="52" width="22" height="22" rx="4" fill="#4F6B57"/>
+  <rect x="27" y="55" width="16" height="7" rx="2" fill="#6A8D74"/>
+  <circle cx="35" cy="66" r="3" fill="#FFFDF8"/>
+  <!-- Faro delantero -->
+  <circle cx="85" cy="54" r="3.5" fill="#F2C94C"/>
+</svg>

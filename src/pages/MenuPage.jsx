@@ -5,7 +5,6 @@ import {
   contact,
   branding,
   fulfillment,
-  payments,
   categories,
   products,
 } from '../config/store.config.js'
@@ -371,7 +370,14 @@ export function MenuPage() {
             >
               <header className="catalog-section__head">
                 <span className="catalog-section__icon" aria-hidden="true">
-                  <Icon name={group.icon} size={22} strokeWidth={1.7} />
+                  <img
+                    src={group.image}
+                    alt=""
+                    className="catalog-section__img"
+                    width="44"
+                    height="44"
+                    loading="lazy"
+                  />
                 </span>
                 <div className="catalog-section__titles">
                   <h2 id={`cat-${group.id}`} className="catalog-section__title">
@@ -405,16 +411,14 @@ export function MenuPage() {
             <div className="how__copy">
               <span className="eyebrow">
                 <Icon name="send" size={13} strokeWidth={2.2} />
-                Pedidos por WhatsApp
+                Pide fácil y directo
               </span>
               <h2 id="how-title" className="how__title">
                 Sin apps, sin registro, sin pagar en línea
               </h2>
               <p className="how__text">
-                Arma tu pedido, elige mesa o domicilio y envíanos el ticket por WhatsApp. Nosotros lo
-                confirmamos y tú{' '}
-                <strong>pagas en persona</strong> {' '}
-                con {payments.methods.map((method) => method.label.toLowerCase()).join(', ')}.
+                Arma tu pedido, elige mesa o para llevar y confirma en un toque. Recibimos tu ticket y tú{' '}
+                <strong>pagas en persona</strong> al recibir.
               </p>
               <a
                 className="btn btn--wa btn--lg how__cta"
@@ -440,7 +444,7 @@ export function MenuPage() {
       </main>
 
       {/* ================================ Footer ================================ */}
-      <footer className="site-footer">
+      {/* <footer className="site-footer">
         <div className="site-footer__inner">
           <div className="site-footer__brand">
             <img src={branding.logoSrc} alt="" width="44" height="44" className="site-footer__logo" />
@@ -466,7 +470,7 @@ export function MenuPage() {
                 </p>
               ))}
             </div>
-            {/* Sección de contacto desactivada: el WhatsApp ya está en la barra
+            Sección de contacto desactivada: el WhatsApp ya está en la barra
                superior, el hero y el bloque “Pedidos por WhatsApp”.
                Para reactivarla basta con quitar este comentario y el cierre.
             <div className="site-footer__col">
@@ -481,7 +485,6 @@ export function MenuPage() {
               </a>
               <a href={`mailto:${contact.email}`}>{contact.email}</a>
             </div>
-            */}
           </div>
         </div>
 
@@ -491,7 +494,7 @@ export function MenuPage() {
           </span>
           <span className="site-footer__note">{contact.serviceNote}</span>
         </div>
-      </footer>
+      </footer> */}
 
       {/* ============================ Barra móvil ============================= */}
       <AnimatePresence>

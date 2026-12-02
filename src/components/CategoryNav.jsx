@@ -94,7 +94,14 @@ export function CategoryNav({ activeId, onSelect, counts = {} }) {
               onKeyDown={(event) => handleKeyDown(event, index)}
             >
               <span className="category-nav__icon" aria-hidden="true">
-                <Icon name={category.icon} size={18} strokeWidth={1.7} />
+                <img
+                  src={category.image}
+                  alt=""
+                  className="category-nav__img"
+                  width="28"
+                  height="28"
+                  loading="eager"
+                />
               </span>
               <span className="category-nav__label">{category.name}</span>
               {counts[category.id] > 0 && (

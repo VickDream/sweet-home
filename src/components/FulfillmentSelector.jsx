@@ -1,5 +1,5 @@
 import { AnimatePresence, motion } from 'framer-motion'
-import { fulfillment, payments } from '../config/store.config.js'
+import { fulfillment } from '../config/store.config.js'
 import { formatCurrency } from '../utils/format.js'
 import { Icon } from './Icons.jsx'
 import '../styles/FulfillmentSelector.css'
@@ -61,7 +61,13 @@ export function FulfillmentSelector({ draft, errors = {}, mode, setMode, updateD
                 />
               )}
               <span className="fulfillment__mode-icon" aria-hidden="true">
-                <Icon name={item.icon} size={20} strokeWidth={1.8} />
+                <img
+                  src={item.image}
+                  alt=""
+                  className="fulfillment__mode-img"
+                  width="36"
+                  height="36"
+                />
               </span>
               <span className="fulfillment__mode-text">
                 <span className="fulfillment__mode-label">{item.label}</span>
@@ -92,24 +98,17 @@ export function FulfillmentSelector({ draft, errors = {}, mode, setMode, updateD
                 {draft.table && <span className="fulfillment__pill">Mesa {draft.table}</span>}
               </div>
 
-              <div className="fulfillment__zones">
-                {fulfillment.tables.zones.map((zone) => (
-                  <div key={zone.id} className="fulfillment__zone">
-                    <span className="fulfillment__zone-label">{zone.label}</span>
-                    <div className="fulfillment__tables" role="group" aria-label={zone.label}>
-                      {zone.tables.map((table) => (
-                        <button
-                          key={table}
-                          type="button"
-                          className="fulfillment__table"
-                          aria-pressed={draft.table === table}
-                          onClick={() => updateDraft({ table })}
-                        >
-                          {table}
-                        </button>
-                      ))}
-                    </div>
-                  </div>
+              <div className="fulfillment__tables fulfillment__tables--grid" role="group" aria-label="Selección de mesa">
+                {(fulfillment.tables.tables || []).map((table) => (
+                  <button
+                    key={table}
+                    type="button"
+                    className="fulfillment__table"
+                    aria-pressed={draft.table === table}
+                    onClick={() => updateDraft({ table })}
+                  >
+                    {table}
+                  </button>
                 ))}
               </div>
 
@@ -140,7 +139,7 @@ export function FulfillmentSelector({ draft, errors = {}, mode, setMode, updateD
               </div>
               <p className="fulfillment__note">
                 <Icon name="bag" size={14} strokeWidth={2} />
-                Te confirmamos por WhatsApp cuando esté listo.
+                Te avisamos en cuanto esté listo para recoger.
               </p>
             </div>
           )}
@@ -235,51 +234,6 @@ export function FulfillmentSelector({ draft, errors = {}, mode, setMode, updateD
           )}
         </motion.div>
       </AnimatePresence>
-
-      {/* ----------------------------- Pago ----------------------------- */}
-      <div className="fulfillment__block fulfillment__block--pay">
-        <div className="fulfillment__block-head">
-          <span className="fulfillment__block-title">{payments.label}</span>
-          <span className="fulfillment__pay-note">{payments.note}</span>
-        </div>
-        <div className="fulfillment__payments" role="radiogroup" aria-label="Método de pago">
-          {payments.methods.map((method) => (
-            <button
-              key={method.id}
-              type="button"
-              role="radio"
-              aria-checked={draft.payment === method.id}
-              className="fulfillment__payment"
-              data-active={draft.payment === method.id}
-              onClick={() => updateDraft({ payment: method.id })}
-            >
-              <span className="fulfillment__payment-icon" aria-hidden="true">
-                <Icon name={method.icon} size={18} strokeWidth={1.9} />
-              </span>
-              <span className="fulfillment__payment-text">
-                <span className="fulfillment__payment-label">{method.label}</span>
-                <span className="fulfillment__payment-hint">{method.hint}</span>
-              </span>
-            </button>
-          ))}
-        </div>
-      </div>
-
-      {/* ---------------------------- Notas ---------------------------- */}
-      {/* Sección desactivada: las notas generales del pedido quedan fuera del
-          carrito. El texto que escriba el cliente va por producto en ItemSheet.
-          Para reactivarla basta con quitar este comentario y el cierre de abajo.
-      <label className="field fulfillment__notes">
-        <span className="field__label">{fields.notes.label}</span>
-        <textarea
-          rows={2}
-          maxLength={160}
-          placeholder={fields.notes.placeholder}
-          value={draft.orderNotes}
-          onChange={(event) => updateDraft({ orderNotes: event.target.value })}
-        />
-      </label>
-      */}
     </section>
   )
 }

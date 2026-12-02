@@ -91,7 +91,7 @@ export function buildTicket({ items = [], totals = {}, draft = {}, order = {} })
   out.push(`*TOTAL A PAGAR: ${formatCurrency(totals.total)}*`)
 
   out.push(LINE)
-  out.push(`${payIcon} *Pago:* ${draft.paymentLabel || 'Efectivo'} (al entregar)`)
+  out.push('💵 *Pago:* En persona al recibir')
   if (draft.orderNotes) out.push(`📝 *Notas del pedido:* ${draft.orderNotes}`)
 
   if (draft.mode === 'dine-in' && draft.table) {

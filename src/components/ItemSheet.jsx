@@ -1,31 +1,31 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
-import { createPortal } from 'react-dom'
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
-import { modifiers, formatCurrency } from '../config/store.config.js'
-import { formatDelta, roundMoney } from '../utils/format.js'
-import { useLockBodyScroll } from '../hooks/useLockBodyScroll.js'
-import { Icon } from './Icons.jsx'
-import '../styles/ItemSheet.css'
+import { useEffect, useMemo, useRef, useState } from "react";
+import { createPortal } from "react-dom";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { modifiers, formatCurrency } from "../config/store.config.js";
+import { formatDelta, roundMoney } from "../utils/format.js";
+import { useLockBodyScroll } from "../hooks/useLockBodyScroll.js";
+import { Icon } from "./Icons.jsx";
+import "../styles/ItemSheet.css";
 
-const SPRING = { type: 'spring', stiffness: 320, damping: 34, mass: 0.9 }
+const SPRING = { type: "spring", stiffness: 320, damping: 34, mass: 0.9 };
 
 const toggle = (list, id, max) => {
-  if (list.includes(id)) return list.filter((item) => item !== id)
-  if (max && list.length >= max) return list
-  return [...list, id]
-}
+  if (list.includes(id)) return list.filter((item) => item !== id);
+  if (max && list.length >= max) return list;
+  return [...list, id];
+};
 
 /** Estado inicial de personalización a partir de la config del producto. */
 function buildInitialSelection(product) {
   return {
-    sizeId: product?.sizes?.[0]?.id || '',
-    milkId: product?.allowsMilk ? modifiers.milk.options[0]?.id || '' : '',
+    sizeId: product?.sizes?.[0]?.id || "",
+    milkId: product?.allowsMilk ? modifiers.milk.options[0]?.id || "" : "",
     toppingIds: [],
     syrupIds: [],
     extraIds: [],
-    notes: '',
+    notes: "",
     quantity: 1,
-  }
+  };
 }
 
 /**
@@ -33,98 +33,112 @@ function buildInitialSelection(product) {
  * así que su estado de personalización nace limpio sin efectos de reseteo.
  */
 function ItemSheetPanel({ product, onClose, onAdd, suspended = false }) {
-  const reduceMotion = useReducedMotion()
-  const [selection, setSelection] = useState(() => buildInitialSelection(product))
-  const [flash, setFlash] = useState(null)
-  const sheetRef = useRef(null)
-  const closeRef = useRef(null)
+  const reduceMotion = useReducedMotion();
+  const [selection, setSelection] = useState(() =>
+    buildInitialSelection(product),
+  );
+  const [flash, setFlash] = useState(null);
+  const sheetRef = useRef(null);
+  const closeRef = useRef(null);
 
-  useLockBodyScroll(true)
+  useLockBodyScroll(true);
 
   /* Foco inicial + restauración del foco al cerrar */
   useEffect(() => {
-    if (suspended) return undefined
-    const previouslyFocused = document.activeElement
-    const raf = requestAnimationFrame(() => closeRef.current?.focus())
+    if (suspended) return undefined;
+    const previouslyFocused = document.activeElement;
+    const raf = requestAnimationFrame(() => closeRef.current?.focus());
     return () => {
-      cancelAnimationFrame(raf)
-      if (previouslyFocused instanceof HTMLElement) previouslyFocused.focus({ preventScroll: true })
-    }
-  }, [suspended])
+      cancelAnimationFrame(raf);
+      if (previouslyFocused instanceof HTMLElement)
+        previouslyFocused.focus({ preventScroll: true });
+    };
+  }, [suspended]);
 
   /* Escape para cerrar + trampa de foco simple. Se desactiva si hay otro
      overlay por encima para no robarle el teclado. */
   useEffect(() => {
-    if (suspended) return undefined
+    if (suspended) return undefined;
     const onKeyDown = (event) => {
-      if (event.key === 'Escape') {
-        event.stopPropagation()
-        onClose()
-        return
+      if (event.key === "Escape") {
+        event.stopPropagation();
+        onClose();
+        return;
       }
-      if (event.key !== 'Tab' || !sheetRef.current) return
+      if (event.key !== "Tab" || !sheetRef.current) return;
       const focusable = sheetRef.current.querySelectorAll(
         'button:not([disabled]), [href], input, textarea, select, [tabindex]:not([tabindex="-1"])',
-      )
-      if (!focusable.length) return
-      const first = focusable[0]
-      const last = focusable[focusable.length - 1]
+      );
+      if (!focusable.length) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
       if (event.shiftKey && document.activeElement === first) {
-        event.preventDefault()
-        last.focus()
+        event.preventDefault();
+        last.focus();
       } else if (!event.shiftKey && document.activeElement === last) {
-        event.preventDefault()
-        first.focus()
+        event.preventDefault();
+        first.focus();
       }
-    }
-    document.addEventListener('keydown', onKeyDown)
-    return () => document.removeEventListener('keydown', onKeyDown)
-  }, [onClose, suspended])
+    };
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
+  }, [onClose, suspended]);
 
   const toggleList = (key, id, max) => {
     setSelection((prev) => {
-      const next = toggle(prev[key], id, max)
+      const next = toggle(prev[key], id, max);
       if (next === prev[key]) {
-        setFlash({ key, message: `Máximo ${max} en ${modifiers[key].label.toLowerCase()}` })
-        return prev
+        setFlash({
+          key,
+          message: `Máximo ${max} en ${modifiers[key].label.toLowerCase()}`,
+        });
+        return prev;
       }
-      setFlash(null)
-      return { ...prev, [key]: next }
-    })
-  }
+      setFlash(null);
+      return { ...prev, [key]: next };
+    });
+  };
 
   /* ------------------------------ Precio ------------------------------- */
   const pricing = useMemo(() => {
-    const size = product.sizes?.find((s) => s.id === selection.sizeId)
-    const sizeDelta = size?.priceDelta || 0
+    const size = product.sizes?.find((s) => s.id === selection.sizeId);
+    const sizeDelta = size?.priceDelta || 0;
     const milk = product.allowsMilk
       ? modifiers.milk.options.find((option) => option.id === selection.milkId)
-      : null
-    const milkDelta = milk?.priceDelta || 0
+      : null;
+    const milkDelta = milk?.priceDelta || 0;
 
-    const freeToppings = modifiers.toppings.freeCount || 0
-    const freeSyrups = modifiers.syrups.freeCount || 0
+    const freeToppings = modifiers.toppings.freeCount || 0;
+    const freeSyrups = modifiers.syrups.freeCount || 0;
 
     const toppings = selection.toppingIds.reduce(
       (sum, id, index) =>
         index < freeToppings
           ? sum
-          : sum + (modifiers.toppings.options.find((o) => o.id === id)?.priceDelta || 0),
+          : sum +
+            (modifiers.toppings.options.find((o) => o.id === id)?.priceDelta ||
+              0),
       0,
-    )
+    );
     const syrups = selection.syrupIds.reduce(
       (sum, id, index) =>
         index < freeSyrups
           ? sum
-          : sum + (modifiers.syrups.options.find((o) => o.id === id)?.priceDelta || 0),
+          : sum +
+            (modifiers.syrups.options.find((o) => o.id === id)?.priceDelta ||
+              0),
       0,
-    )
+    );
     const extras = selection.extraIds.reduce(
-      (sum, id) => sum + (modifiers.extras.options.find((o) => o.id === id)?.priceDelta || 0),
+      (sum, id) =>
+        sum +
+        (modifiers.extras.options.find((o) => o.id === id)?.priceDelta || 0),
       0,
-    )
+    );
 
-    const unit = roundMoney(product.price + sizeDelta + milkDelta + toppings + syrups + extras)
+    const unit = roundMoney(
+      product.price + sizeDelta + milkDelta + toppings + syrups + extras,
+    );
     return {
       sizeDelta,
       milkDelta,
@@ -133,27 +147,27 @@ function ItemSheetPanel({ product, onClose, onAdd, suspended = false }) {
       extras,
       unit,
       total: roundMoney(unit * selection.quantity),
-    }
-  }, [product, selection])
+    };
+  }, [product, selection]);
 
   /* ----------------------------- Submit -------------------------------- */
   const handleSubmit = (event) => {
-    event.preventDefault()
-    const size = product.sizes?.find((s) => s.id === selection.sizeId)
+    event.preventDefault();
+    const size = product.sizes?.find((s) => s.id === selection.sizeId);
 
     onAdd({
       productId: product.id,
       sizeId: selection.sizeId,
-      milkId: product.allowsMilk ? selection.milkId : '',
+      milkId: product.allowsMilk ? selection.milkId : "",
       toppingIds: product.allowsToppings ? selection.toppingIds : [],
       syrupIds: product.allowsSyrups ? selection.syrupIds : [],
       extraIds: product.allowsExtras ? selection.extraIds : [],
       notes: selection.notes,
       quantity: selection.quantity,
-      sizeLabel: size?.label || '',
-    })
-    onClose()
-  }
+      sizeLabel: size?.label || "",
+    });
+    onClose();
+  };
 
   return (
     <motion.div
@@ -182,9 +196,9 @@ function ItemSheetPanel({ product, onClose, onAdd, suspended = false }) {
         aria-modal="true"
         aria-labelledby="itemsheet-title"
         aria-describedby="itemsheet-desc"
-        initial={reduceMotion ? false : { y: '100%', opacity: 0.6 }}
+        initial={reduceMotion ? false : { y: "100%", opacity: 0.6 }}
         animate={{ y: 0, opacity: 1 }}
-        exit={reduceMotion ? { opacity: 0 } : { y: '100%', opacity: 0.6 }}
+        exit={reduceMotion ? { opacity: 0 } : { y: "100%", opacity: 0.6 }}
         transition={reduceMotion ? { duration: 0.15 } : SPRING}
       >
         <form className="itemsheet__form" onSubmit={handleSubmit}>
@@ -201,10 +215,16 @@ function ItemSheetPanel({ product, onClose, onAdd, suspended = false }) {
           <div className="itemsheet__scroll">
             <header className="itemsheet__hero">
               <div className="itemsheet__hero-media">
-                <img src={product.image} alt="" className="itemsheet__hero-img" />
+                <img
+                  src={product.image}
+                  alt=""
+                  className="itemsheet__hero-img"
+                />
               </div>
               <div className="itemsheet__hero-info">
-                {product.badge && <span className="itemsheet__badge">{product.badge}</span>}
+                {product.badge && (
+                  <span className="itemsheet__badge">{product.badge}</span>
+                )}
                 <h2 id="itemsheet-title" className="itemsheet__title">
                   {product.name}
                 </h2>
@@ -212,7 +232,9 @@ function ItemSheetPanel({ product, onClose, onAdd, suspended = false }) {
                   {product.description}
                 </p>
                 <div className="itemsheet__hero-meta">
-                  <span className="itemsheet__base-price">{formatCurrency(product.price)}</span>
+                  <span className="itemsheet__base-price">
+                    {formatCurrency(product.price)}
+                  </span>
                   {product.prepTime && (
                     <span className="itemsheet__prep">
                       <Icon name="clock" size={13} strokeWidth={2} />
@@ -228,13 +250,15 @@ function ItemSheetPanel({ product, onClose, onAdd, suspended = false }) {
               <fieldset className="itemsheet__group">
                 <legend className="itemsheet__legend">
                   <span className="itemsheet__legend-title">
-                    {product.sizes.length > 1 ? 'Elige el tamaño' : 'Presentación'}
+                    {product.sizes.length > 1
+                      ? "Elige el tamaño"
+                      : "Presentación"}
                   </span>
                   <span className="itemsheet__legend-hint">Obligatorio</span>
                 </legend>
                 <div className="itemsheet__options">
                   {product.sizes.map((size) => {
-                    const delta = formatDelta(size.priceDelta)
+                    const delta = formatDelta(size.priceDelta);
                     return (
                       <label
                         key={size.id}
@@ -247,15 +271,27 @@ function ItemSheetPanel({ product, onClose, onAdd, suspended = false }) {
                           className="sr-only"
                           value={size.id}
                           checked={selection.sizeId === size.id}
-                          onChange={() => setSelection((prev) => ({ ...prev, sizeId: size.id }))}
+                          onChange={() =>
+                            setSelection((prev) => ({
+                              ...prev,
+                              sizeId: size.id,
+                            }))
+                          }
                         />
-                        <span className="itemsheet__option-mark" aria-hidden="true">
+                        <span
+                          className="itemsheet__option-mark"
+                          aria-hidden="true"
+                        >
                           <Icon name="check" size={13} strokeWidth={3} />
                         </span>
-                        <span className="itemsheet__option-label">{size.label}</span>
-                        <span className="itemsheet__option-price">{delta || 'Incluido'}</span>
+                        <span className="itemsheet__option-label">
+                          {size.label}
+                        </span>
+                        <span className="itemsheet__option-price">
+                          {delta || "Incluido"}
+                        </span>
                       </label>
-                    )
+                    );
                   })}
                 </div>
               </fieldset>
@@ -265,8 +301,12 @@ function ItemSheetPanel({ product, onClose, onAdd, suspended = false }) {
             {product.allowsMilk && (
               <fieldset className="itemsheet__group">
                 <legend className="itemsheet__legend">
-                  <span className="itemsheet__legend-title">{modifiers.milk.label}</span>
-                  <span className="itemsheet__legend-hint">{modifiers.milk.helper}</span>
+                  <span className="itemsheet__legend-title">
+                    {modifiers.milk.label}
+                  </span>
+                  <span className="itemsheet__legend-hint">
+                    {modifiers.milk.helper}
+                  </span>
                 </legend>
                 <div className="itemsheet__chips">
                   {modifiers.milk.options.map((option) => (
@@ -275,11 +315,15 @@ function ItemSheetPanel({ product, onClose, onAdd, suspended = false }) {
                       type="button"
                       className="chip"
                       aria-pressed={selection.milkId === option.id}
-                      onClick={() => setSelection((prev) => ({ ...prev, milkId: option.id }))}
+                      onClick={() =>
+                        setSelection((prev) => ({ ...prev, milkId: option.id }))
+                      }
                     >
                       {option.label}
                       {formatDelta(option.priceDelta) && (
-                        <span className="chip__meta">{formatDelta(option.priceDelta)}</span>
+                        <span className="chip__meta">
+                          {formatDelta(option.priceDelta)}
+                        </span>
                       )}
                     </button>
                   ))}
@@ -291,35 +335,54 @@ function ItemSheetPanel({ product, onClose, onAdd, suspended = false }) {
             {product.allowsToppings && (
               <fieldset className="itemsheet__group">
                 <legend className="itemsheet__legend">
-                  <span className="itemsheet__legend-title">{modifiers.toppings.label}</span>
+                  <span className="itemsheet__legend-title">
+                    {modifiers.toppings.label}
+                  </span>
                   <span className="itemsheet__legend-hint">
-                    Hasta {product.maxToppings || modifiers.toppings.options.length}
-                    {modifiers.toppings.freeCount ? ` · ${modifiers.toppings.freeCount} incluido` : ''}
+                    Hasta{" "}
+                    {product.maxToppings || modifiers.toppings.options.length}
+                    {modifiers.toppings.freeCount
+                      ? ` · ${modifiers.toppings.freeCount} incluido`
+                      : ""}
                   </span>
                 </legend>
                 <div className="itemsheet__grid-options">
                   {modifiers.toppings.options.map((option) => {
-                    const selected = selection.toppingIds.includes(option.id)
+                    const selected = selection.toppingIds.includes(option.id);
                     return (
                       <button
                         key={option.id}
                         type="button"
                         className="itemsheet__tile"
                         aria-pressed={selected}
-                        onClick={() => toggleList('toppingIds', option.id, product.maxToppings)}
+                        onClick={() =>
+                          toggleList(
+                            "toppingIds",
+                            option.id,
+                            product.maxToppings,
+                          )
+                        }
                       >
-                        <span className="itemsheet__tile-emoji" aria-hidden="true">
+                        <span
+                          className="itemsheet__tile-emoji"
+                          aria-hidden="true"
+                        >
                           {option.emoji}
                         </span>
-                        <span className="itemsheet__tile-label">{option.label}</span>
-                        <span className="itemsheet__tile-price">
-                          {formatDelta(option.priceDelta) || 'Gratis'}
+                        <span className="itemsheet__tile-label">
+                          {option.label}
                         </span>
-                        <span className="itemsheet__tile-check" aria-hidden="true">
+                        <span className="itemsheet__tile-price">
+                          {formatDelta(option.priceDelta) || "Gratis"}
+                        </span>
+                        <span
+                          className="itemsheet__tile-check"
+                          aria-hidden="true"
+                        >
                           <Icon name="check" size={12} strokeWidth={3} />
                         </span>
                       </button>
-                    )
+                    );
                   })}
                 </div>
               </fieldset>
@@ -329,7 +392,9 @@ function ItemSheetPanel({ product, onClose, onAdd, suspended = false }) {
             {product.allowsSyrups && (
               <fieldset className="itemsheet__group">
                 <legend className="itemsheet__legend">
-                  <span className="itemsheet__legend-title">{modifiers.syrups.label}</span>
+                  <span className="itemsheet__legend-title">
+                    {modifiers.syrups.label}
+                  </span>
                   <span className="itemsheet__legend-hint">
                     Hasta {product.maxSyrups || modifiers.syrups.options.length}
                   </span>
@@ -341,25 +406,31 @@ function ItemSheetPanel({ product, onClose, onAdd, suspended = false }) {
                       type="button"
                       className="chip"
                       aria-pressed={selection.syrupIds.includes(option.id)}
-                      onClick={() => toggleList('syrupIds', option.id, product.maxSyrups)}
+                      onClick={() =>
+                        toggleList("syrupIds", option.id, product.maxSyrups)
+                      }
                     >
                       {option.label}
-                      <span className="chip__meta">{formatDelta(option.priceDelta) || 'Gratis'}</span>
+                      <span className="chip__meta">
+                        {formatDelta(option.priceDelta) || "Gratis"}
+                      </span>
                     </button>
                   ))}
                 </div>
               </fieldset>
             )}
 
-            {/* ------------------------------ Extras ------------------------- */}
+            {/* ------------------------------ Extras -------------------------
             {product.allowsExtras && (
               <fieldset className="itemsheet__group">
                 <legend className="itemsheet__legend">
-                  <span className="itemsheet__legend-title">{modifiers.extras.label}</span>
+                  <span className="itemsheet__legend-title">
+                    {modifiers.extras.label}
+                  </span>
                 </legend>
                 <div className="itemsheet__options">
                   {modifiers.extras.options.map((option) => {
-                    const selected = selection.extraIds.includes(option.id)
+                    const selected = selection.extraIds.includes(option.id);
                     return (
                       <label
                         key={option.id}
@@ -377,19 +448,25 @@ function ItemSheetPanel({ product, onClose, onAdd, suspended = false }) {
                             }))
                           }
                         />
-                        <span className="itemsheet__option-mark" aria-hidden="true">
+                        <span
+                          className="itemsheet__option-mark"
+                          aria-hidden="true"
+                        >
                           <Icon name="check" size={13} strokeWidth={3} />
                         </span>
-                        <span className="itemsheet__option-label">{option.label}</span>
+                        <span className="itemsheet__option-label">
+                          {option.label}
+                        </span>
                         <span className="itemsheet__option-price">
-                          {formatDelta(option.priceDelta) || 'Gratis'}
+                          {formatDelta(option.priceDelta) || "Gratis"}
                         </span>
                       </label>
-                    )
+                    );
                   })}
                 </div>
               </fieldset>
             )}
+            */}
 
             {/* ------------------------------ Notas -------------------------- */}
             <div className="itemsheet__group">
@@ -407,7 +484,10 @@ function ItemSheetPanel({ product, onClose, onAdd, suspended = false }) {
                   value={selection.notes}
                   placeholder={modifiers.notes.helper}
                   onChange={(event) =>
-                    setSelection((prev) => ({ ...prev, notes: event.target.value }))
+                    setSelection((prev) => ({
+                      ...prev,
+                      notes: event.target.value,
+                    }))
                   }
                 />
               </label>
@@ -416,12 +496,19 @@ function ItemSheetPanel({ product, onClose, onAdd, suspended = false }) {
 
           {/* ------------------------------ Footer -------------------------- */}
           <footer className="itemsheet__footer">
-            <div className="itemsheet__stepper" role="group" aria-label="Cantidad">
+            <div
+              className="itemsheet__stepper"
+              role="group"
+              aria-label="Cantidad"
+            >
               <button
                 type="button"
                 className="itemsheet__step"
                 onClick={() =>
-                  setSelection((prev) => ({ ...prev, quantity: Math.max(1, prev.quantity - 1) }))
+                  setSelection((prev) => ({
+                    ...prev,
+                    quantity: Math.max(1, prev.quantity - 1),
+                  }))
                 }
                 disabled={selection.quantity <= 1}
                 aria-label="Quitar una unidad"
@@ -435,7 +522,10 @@ function ItemSheetPanel({ product, onClose, onAdd, suspended = false }) {
                 type="button"
                 className="itemsheet__step"
                 onClick={() =>
-                  setSelection((prev) => ({ ...prev, quantity: Math.min(20, prev.quantity + 1) }))
+                  setSelection((prev) => ({
+                    ...prev,
+                    quantity: Math.min(20, prev.quantity + 1),
+                  }))
                 }
                 disabled={selection.quantity >= 20}
                 aria-label="Agregar una unidad"
@@ -444,8 +534,13 @@ function ItemSheetPanel({ product, onClose, onAdd, suspended = false }) {
               </button>
             </div>
 
-            <button type="submit" className="btn btn--primary btn--lg itemsheet__submit">
-              <span className="itemsheet__submit-text">Agregar · {formatCurrency(pricing.total)}</span>
+            <button
+              type="submit"
+              className="btn btn--primary btn--lg itemsheet__submit"
+            >
+              <span className="itemsheet__submit-text">
+                Agregar · {formatCurrency(pricing.total)}
+              </span>
               <Icon name="plus" size={18} strokeWidth={2.6} />
             </button>
           </footer>
@@ -459,7 +554,7 @@ function ItemSheetPanel({ product, onClose, onAdd, suspended = false }) {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: 8 }}
                 onAnimationComplete={() => {
-                  window.setTimeout(() => setFlash(null), 2200)
+                  window.setTimeout(() => setFlash(null), 2200);
                 }}
               >
                 <Icon name="info" size={14} strokeWidth={2.2} />
@@ -470,7 +565,7 @@ function ItemSheetPanel({ product, onClose, onAdd, suspended = false }) {
         </form>
       </motion.div>
     </motion.div>
-  )
+  );
 }
 
 /**
@@ -478,8 +573,14 @@ function ItemSheetPanel({ product, onClose, onAdd, suspended = false }) {
  * Controla tamaño, leche, toppings, jarabes, extras, notas y cantidad, y
  * calcula el precio en vivo. Sheet en móvil y modal centrado en desktop.
  */
-export function ItemSheet({ product, open, onClose, onAdd, suspended = false }) {
-  if (typeof document === 'undefined') return null
+export function ItemSheet({
+  product,
+  open,
+  onClose,
+  onAdd,
+  suspended = false,
+}) {
+  if (typeof document === "undefined") return null;
 
   return createPortal(
     <AnimatePresence>
@@ -494,7 +595,7 @@ export function ItemSheet({ product, open, onClose, onAdd, suspended = false }) 
       )}
     </AnimatePresence>,
     document.body,
-  )
+  );
 }
 
-export default ItemSheet
+export default ItemSheet;

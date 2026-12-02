@@ -23,6 +23,9 @@ import brownieImg from '../assets/brownie.svg'
 import flanImg from '../assets/flan.svg'
 import waffleImg from '../assets/waffle.svg'
 import crepeImg from '../assets/crepe.svg'
+import tableModeImg from '../assets/mode-table.svg'
+import bagModeImg from '../assets/mode-bag.svg'
+import scooterModeImg from '../assets/mode-scooter.svg'
 
 /* --------------------------------------------------------------------------
    1. Identidad del negocio
@@ -52,12 +55,10 @@ export const contact = {
   address: 'Av. Plaza Zamarrero 142, Local 3 · Col. Centro',
   mapsUrl: 'https://maps.google.com/?q=Plaza+Zamarrero',
   hours: [
-    { days: 'Lunes a jueves', time: '8:00 – 21:00' },
-    { days: 'Viernes y sábado', time: '8:00 – 23:00' },
-    { days: 'Domingo', time: '9:00 – 20:00' },
+    { days: 'Jueves a Domingo', time: '6:00PM – 23:00PM' }
   ],
   serviceNote:
-    'Pago en persona al recibir. No se cobra nada en línea: tu pedido se confirma por WhatsApp.',
+    'Pago en persona al recibir. No se cobra nada en línea: tu pedido se confirma al momento.',
 }
 
 /* --------------------------------------------------------------------------
@@ -70,7 +71,7 @@ export const branding = {
   heroKicker: 'Hecho en casa, todos los días',
   heroTitle: 'Pide desde tu mesa,\nrecoge o recibe.',
   heroDescription:
-    'Elige tus favoritos, personalízalos a tu gusto y envía el pedido por WhatsApp. Pagas al momento de la entrega.',
+    'Elige tus favoritos, personalízalos a tu gusto y envía el pedido fácilmente. Pagas al momento de la entrega.',
   heroHighlights: ['Pago en persona', 'Sin apps ni registro', 'Listo en 15–20 min'],
   heroQuote: 'Café de especialidad, postres de casa\ny un rincón para quedarte.',
 }
@@ -88,6 +89,7 @@ export const fulfillment = {
       shortLabel: 'Mesa',
       description: 'Te llevamos el pedido a tu mesa.',
       icon: 'table',
+      image: tableModeImg,
       requiresTable: true,
       fee: 0,
       etaLabel: '15 – 20 min',
@@ -98,6 +100,7 @@ export const fulfillment = {
       shortLabel: 'Llevar',
       description: 'Recoges en el local, sin fila.',
       icon: 'bag',
+      image: bagModeImg,
       requiresName: true,
       fee: 0,
       etaLabel: '10 – 15 min',
@@ -108,6 +111,7 @@ export const fulfillment = {
       shortLabel: 'Domicilio',
       description: 'Enviamos a tu puerta dentro de la zona.',
       icon: 'scooter',
+      image: scooterModeImg,
       requiresName: true,
       requiresAddress: true,
       fee: 35,
@@ -118,11 +122,7 @@ export const fulfillment = {
   ],
   tables: {
     label: '¿En qué mesa estás?',
-    zones: [
-      { id: 'interior', label: 'Interior', tables: ['1', '2', '3', '4', '5', '6'] },
-      { id: 'terraza', label: 'Terraza', tables: ['T1', 'T2', 'T3', 'T4'] },
-      { id: 'barra', label: 'Barra', tables: ['B1', 'B2'] },
-    ],
+    tables: ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12'],
   },
   pickupSlots: ['Lo antes posible', 'En 30 min', 'En 1 hora', 'En 2 horas'],
   heroQuickMode: {
@@ -130,7 +130,7 @@ export const fulfillment = {
     steps: [
       'Elige tus favoritos del menú',
       'Personaliza y arma tu pedido',
-      'Envíalo por WhatsApp y paga al recibir',
+      'Envíalo y paga al recibir',
     ],
   },
   fields: {
@@ -161,11 +161,11 @@ export const payments = {
    sizes / milks / extras: precio absoluto o delta respecto al precio base.
    -------------------------------------------------------------------------- */
 export const categories = [
-  { id: 'cafes', name: 'Cafés', icon: 'coffee', blurb: 'Espresso, latte y métodos de casa' },
-  { id: 'frios', name: 'Frappés & Fríos', icon: 'iced', blurb: 'Bebidas heladas y refrescantes' },
-  { id: 'postres', name: 'Postres', icon: 'cake', blurb: 'Repostería hecha cada mañana' },
-  { id: 'waffles', name: 'Waffles & Crepes', icon: 'waffle', blurb: 'Recién planchados, siempre calientes' },
-  { id: 'tes', name: 'Tés & Matcha', icon: 'tea', blurb: 'Infusiones y matcha ceremonial' },
+  { id: 'cafes', name: 'Cafés', icon: 'coffee', image: espressoImg, blurb: 'Espresso, latte y métodos de casa' },
+  { id: 'frios', name: 'Frappés & Fríos', icon: 'iced', image: frappeImg, blurb: 'Bebidas heladas y refrescantes' },
+  { id: 'postres', name: 'Postres', icon: 'cake', image: cakeImg, blurb: 'Repostería hecha cada mañana' },
+  { id: 'waffles', name: 'Waffles & Crepes', icon: 'waffle', image: waffleImg, blurb: 'Recién planchados, siempre calientes' },
+  { id: 'tes', name: 'Tés & Matcha', icon: 'tea', image: matchaImg, blurb: 'Infusiones y matcha ceremonial' },
 ]
 
 export const products = [

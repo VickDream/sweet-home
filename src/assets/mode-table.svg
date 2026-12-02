@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <defs>
+    <radialGradient id="tableBg" cx="50%" cy="40%" r="60%">
+      <stop offset="0%" stop-color="#FDF3E8"/>
+      <stop offset="100%" stop-color="#EEDAC5"/>
+    </radialGradient>
+    <linearGradient id="woodGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#C28251"/>
+      <stop offset="100%" stop-color="#9C5A2B"/>
+    </linearGradient>
+  </defs>
+  <circle cx="60" cy="60" r="54" fill="url(#tableBg)"/>
+  <ellipse cx="60" cy="98" rx="38" ry="8" fill="#3E2415" opacity="0.12"/>
+  <!-- Base de la mesa -->
+  <path d="M42 96h36v5H42z" fill="#9C5A2B" rx="2.5"/>
+  <path d="M56 68h8v28h-8z" fill="#7A421C"/>
+  <!-- Tapa de la mesa -->
+  <ellipse cx="60" cy="66" rx="42" ry="14" fill="#8B4A20"/>
+  <ellipse cx="60" cy="64" rx="42" ry="14" fill="url(#woodGrad)"/>
+  <ellipse cx="60" cy="63" rx="38" ry="11" fill="#D49767" opacity="0.4"/>
+  <!-- Taza de café sobre la mesa -->
+  <ellipse cx="60" cy="58" rx="10" ry="3.5" fill="#3E2415" opacity="0.15"/>
+  <path d="M52 48h16l-1.5 10a4 4 0 0 1-4 3.5h-5a4 4 0 0 1-4-3.5z" fill="#FFFDF8" stroke="#E2C7B0" stroke-width="1"/>
+  <ellipse cx="60" cy="48" rx="8" ry="2.2" fill="#5A321E"/>
+  <path d="M68 50h2.5a2 2 0 0 1 0 4H67.5" fill="none" stroke="#E2C7B0" stroke-width="1.2" stroke-linecap="round"/>
+  <!-- Vapor sutil -->
+  <path d="M58 43c-1.5-2 1-3 0-5M62 43c1.5-2-1-3 0-5" fill="none" stroke="#C9A88B" stroke-width="1" stroke-linecap="round" opacity="0.7"/>
+</svg>

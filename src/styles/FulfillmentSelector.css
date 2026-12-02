@@ -80,14 +80,22 @@
 .fulfillment__mode-icon {
   display: grid;
   place-items: center;
-  width: 34px;
-  height: 34px;
+  width: 44px;
+  height: 44px;
   border-radius: var(--radius-sm);
   color: var(--color-accent-ink);
   background: var(--color-accent-soft);
   transition:
     background-color var(--dur-fast) linear,
     color var(--dur-fast) linear;
+  overflow: hidden;
+}
+
+.fulfillment__mode-img {
+  width: 36px;
+  height: 36px;
+  object-fit: contain;
+  border-radius: var(--radius-sm);
 }
 
 .fulfillment__mode[data-active='true'] .fulfillment__mode-icon {
@@ -227,6 +235,12 @@
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
+}
+
+.fulfillment__tables--grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 8px;
 }
 
 .fulfillment__table {

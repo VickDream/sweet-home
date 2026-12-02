@@ -55,7 +55,7 @@
   align-items: center;
   gap: var(--space-2);
   flex: 0 0 auto;
-  height: 44px;
+  height: 48px;
   padding-inline: var(--space-4);
   border-radius: var(--radius-pill);
   font-size: var(--text-sm);
@@ -86,8 +86,16 @@
   transition: transform var(--dur-base) var(--ease-spring);
 }
 
+.category-nav__img {
+  width: 28px;
+  height: 28px;
+  object-fit: cover;
+  border-radius: var(--radius-pill);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.16);
+}
+
 .category-nav__pill[data-active='true'] .category-nav__icon {
-  transform: scale(1.08) rotate(-6deg);
+  transform: scale(1.12) rotate(-6deg);
 }
 
 .category-nav__label {
