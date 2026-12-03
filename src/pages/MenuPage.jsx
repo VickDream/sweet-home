@@ -149,10 +149,10 @@ export function MenuPage() {
             <button type="button" className="menu-header__link" onClick={() => scrollToCategory('cafes')}>
               Cafés
             </button>
-            <a className="menu-header__link" href={contact.instagramUrl} target="_blank" rel="noopener noreferrer">
+            {/* <a className="menu-header__link" href={contact.instagramUrl} target="_blank" rel="noopener noreferrer">
               <Icon name="instagram" size={16} strokeWidth={1.9} />
               <span className="sr-only">Instagram</span>
-            </a>
+            </a> */}
           </nav>
 
           <button

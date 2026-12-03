@@ -151,13 +151,19 @@ const PATHS = {
       <circle cx="9.5" cy="17" r="2" />
     </>
   ),
-}
+};
 
-const FILLED = new Set(['whatsapp'])
+const FILLED = new Set(["whatsapp"]);
 
-export function Icon({ name, size = 20, className = '', strokeWidth = 1.8, label }) {
-  const path = PATHS[name]
-  if (!path) return null
+export function Icon({
+  name,
+  size = 20,
+  className = "",
+  strokeWidth = 1.8,
+  label,
+}) {
+  const path = PATHS[name];
+  if (!path) return null;
 
   return (
     <svg
@@ -166,18 +172,18 @@ export function Icon({ name, size = 20, className = '', strokeWidth = 1.8, label
       height={size}
       viewBox="0 0 24 24"
       fill="none"
-      stroke={FILLED.has(name) ? 'none' : 'currentColor'}
+      stroke={FILLED.has(name) ? "none" : "currentColor"}
       strokeWidth={strokeWidth}
       strokeLinecap="round"
       strokeLinejoin="round"
-      aria-hidden={label ? undefined : 'true'}
-      role={label ? 'img' : undefined}
+      aria-hidden={label ? undefined : "true"}
+      role={label ? "img" : undefined}
       aria-label={label}
       focusable="false"
     >
       {path}
     </svg>
-  )
+  );
 }
 
-export default Icon
+export default Icon;

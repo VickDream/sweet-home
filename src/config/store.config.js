@@ -9,6 +9,9 @@
    Los componentes NO contienen textos, precios ni ids de negocio.
    ========================================================================== */
 
+// ============================================================================
+// Ilustraciones SVG originales (conservadas intactas para fallback o reuso)
+// ============================================================================
 import espressoImg from '../assets/espresso.svg'
 import latteImg from '../assets/latte.svg'
 import hotChocolateImg from '../assets/hot-chocolate.svg'
@@ -26,6 +29,60 @@ import crepeImg from '../assets/crepe.svg'
 import tableModeImg from '../assets/mode-table.svg'
 import bagModeImg from '../assets/mode-bag.svg'
 import scooterModeImg from '../assets/mode-scooter.svg'
+
+// Referencia a los SVGs originales para facilitar futuros reemplazos
+export const svgAssets = {
+  espresso: espressoImg,
+  latte: latteImg,
+  hotChocolate: hotChocolateImg,
+  frappe: frappeImg,
+  milkshake: milkshakeImg,
+  lemonade: lemonadeImg,
+  matcha: matchaImg,
+  tea: teaImg,
+  cake: cakeImg,
+  cheesecake: cheesecakeImg,
+  brownie: brownieImg,
+  flan: flanImg,
+  waffle: waffleImg,
+  crepe: crepeImg,
+}
+
+// ============================================================================
+// Fotografías de alta calidad de Unsplash (JPG/PNG para apetito visual)
+// Optimizadas con parámetros de ancho, auto-formato y compresión.
+// ============================================================================
+export const photoImages = {
+  // Cafés
+  espresso: 'https://images.unsplash.com/photo-1510707577719-ae7c14805e3a?w=800&auto=format&fit=crop&q=80',
+  latteVainilla: 'https://images.unsplash.com/photo-1541167760496-1628856ab772?w=800&auto=format&fit=crop&q=80',
+  capuchino: 'https://images.unsplash.com/photo-1534778101976-62847782c213?w=800&auto=format&fit=crop&q=80',
+  flatWhite: 'https://images.unsplash.com/photo-1577968897966-3d4325b36b61?w=800&auto=format&fit=crop&q=80',
+  chocolateCaliente: 'https://images.unsplash.com/photo-1542990253-0d0f5be5f0ed?w=800&auto=format&fit=crop&q=80',
+
+  // Frappés & Fríos
+  frappeOreo: 'https://images.unsplash.com/photo-1572490122747-3968b75cc699?w=800&auto=format&fit=crop&q=80',
+  frappeCaramelo: 'https://images.unsplash.com/photo-1579888071069-c107a6f79d82?w=800&auto=format&fit=crop&q=80',
+  milkshakeFresa: 'https://images.unsplash.com/photo-1579954115545-a95591f28bfc?w=800&auto=format&fit=crop&q=80',
+  limonadaFresa: 'https://images.unsplash.com/photo-1560351520-48e05f3d7d16?w=800&auto=format&fit=crop&q=80',
+
+  // Postres
+  pastelChocolate: 'https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=800&auto=format&fit=crop&q=80',
+  cheesecakeFrutos: 'https://images.unsplash.com/photo-1524351199678-941a58a3df50?w=800&auto=format&fit=crop&q=80',
+  brownieHelado: 'https://images.unsplash.com/photo-1606313564200-e75d5e30476c?w=800&auto=format&fit=crop&q=80',
+  flanNapolitano: 'https://images.unsplash.com/photo-1653988354010-39637252a2db?w=800&auto=format&fit=crop&q=80',
+  tartaLimon: 'https://images.unsplash.com/photo-1519915028121-7d3463d20b13?w=800&auto=format&fit=crop&q=80',
+
+  // Waffles & Crepes
+  waffleClasico: 'https://images.unsplash.com/photo-1562376552-0d160a2f238d?w=800&auto=format&fit=crop&q=80',
+  waffleNutella: 'https://images.unsplash.com/photo-1558584724-0e4d32ca55a4?w=800&auto=format&fit=crop&q=80',
+  crepaCajeta: 'https://images.unsplash.com/photo-1661295469956-ebde4fb31910?w=800&auto=format&fit=crop&q=80',
+
+  // Tés & Matcha
+  matchaFrio: 'https://images.unsplash.com/photo-1515823064-d6e0c04616a7?w=800&auto=format&fit=crop&q=80',
+  chaiLatte: 'https://images.unsplash.com/photo-1576092768241-dec231879fc3?w=800&auto=format&fit=crop&q=80',
+  teFrutosRojos: 'https://images.unsplash.com/photo-1604093592830-3e54e8d4c439?w=800&auto=format&fit=crop&q=80',
+}
 
 /* --------------------------------------------------------------------------
    1. Identidad del negocio
@@ -69,7 +126,7 @@ export const branding = {
   logoAlt: 'Sweet Home',
   heroImage: new URL('../assets/hero-dessert.svg', import.meta.url).href,
   heroKicker: 'Hecho en casa, todos los días',
-  heroTitle: 'Pide desde tu mesa,\nrecoge o recibe.',
+  heroTitle: 'Pide desde tu mesa\no para llevar.',
   heroDescription:
     'Elige tus favoritos, personalízalos a tu gusto y envía el pedido fácilmente. Pagas al momento de la entrega.',
   heroHighlights: ['Pago en persona', 'Sin apps ni registro', 'Listo en 15–20 min'],
@@ -104,20 +161,6 @@ export const fulfillment = {
       requiresName: true,
       fee: 0,
       etaLabel: '10 – 15 min',
-    },
-    {
-      id: 'delivery',
-      label: 'A domicilio',
-      shortLabel: 'Domicilio',
-      description: 'Enviamos a tu puerta dentro de la zona.',
-      icon: 'scooter',
-      image: scooterModeImg,
-      requiresName: true,
-      requiresAddress: true,
-      fee: 35,
-      freeOver: 350,
-      etaLabel: '35 – 45 min',
-      coverageNote: 'Zona de reparto: 4 km a la redonda.',
     },
   ],
   tables: {
@@ -161,11 +204,11 @@ export const payments = {
    sizes / milks / extras: precio absoluto o delta respecto al precio base.
    -------------------------------------------------------------------------- */
 export const categories = [
-  { id: 'cafes', name: 'Cafés', icon: 'coffee', image: espressoImg, blurb: 'Espresso, latte y métodos de casa' },
-  { id: 'frios', name: 'Frappés & Fríos', icon: 'iced', image: frappeImg, blurb: 'Bebidas heladas y refrescantes' },
-  { id: 'postres', name: 'Postres', icon: 'cake', image: cakeImg, blurb: 'Repostería hecha cada mañana' },
-  { id: 'waffles', name: 'Waffles & Crepes', icon: 'waffle', image: waffleImg, blurb: 'Recién planchados, siempre calientes' },
-  { id: 'tes', name: 'Tés & Matcha', icon: 'tea', image: matchaImg, blurb: 'Infusiones y matcha ceremonial' },
+  { id: 'cafes', name: 'Cafés', icon: 'coffee', image: photoImages.latteVainilla, svgImage: espressoImg, blurb: 'Espresso, latte y métodos de casa' },
+  { id: 'frios', name: 'Frappés & Fríos', icon: 'iced', image: photoImages.frappeCaramelo, svgImage: frappeImg, blurb: 'Bebidas heladas y refrescantes' },
+  { id: 'postres', name: 'Postres', icon: 'cake', image: photoImages.cheesecakeFrutos, svgImage: cakeImg, blurb: 'Repostería hecha cada mañana' },
+  { id: 'waffles', name: 'Waffles & Crepes', icon: 'waffle', image: photoImages.waffleNutella, svgImage: waffleImg, blurb: 'Recién planchados, siempre calientes' },
+  { id: 'tes', name: 'Tés & Matcha', icon: 'tea', image: photoImages.matchaFrio, svgImage: matchaImg, blurb: 'Infusiones y matcha ceremonial' },
 ]
 
 export const products = [
@@ -175,7 +218,8 @@ export const products = [
     name: 'Espresso doble',
     description: 'Doble extracción de nuestro blend de la casa. Cuerpo intenso, final a cacao.',
     price: 42,
-    image: espressoImg,
+    image: photoImages.espresso,
+    svgImage: espressoImg,
     badge: 'Clásico',
     tags: ['Intenso', 'Sin azúcar'],
     featured: false,
@@ -196,7 +240,8 @@ export const products = [
     name: 'Latte de vainilla',
     description: 'Espresso suave, leche vaporizada a 62 °C y vainilla de Madagascar.',
     price: 58,
-    image: latteImg,
+    image: photoImages.latteVainilla,
+    svgImage: latteImg,
     badge: 'Favorito',
     tags: ['Cremoso', 'Caliente'],
     featured: true,
@@ -219,7 +264,8 @@ export const products = [
     name: 'Capuchino',
     description: 'Tercios perfectos: espresso, leche y una corona de espuma seca.',
     price: 55,
-    image: latteImg,
+    image: photoImages.capuchino,
+    svgImage: latteImg,
     badge: null,
     tags: ['Caliente'],
     featured: false,
@@ -240,7 +286,8 @@ export const products = [
     name: 'Flat white',
     description: 'Doble ristretto con microespuma sedosa. Para los que van en serio.',
     price: 60,
-    image: latteImg,
+    image: photoImages.flatWhite,
+    svgImage: latteImg,
     badge: 'Barista',
     tags: ['Intenso', 'Arte latte'],
     featured: false,
@@ -258,7 +305,8 @@ export const products = [
     name: 'Chocolate caliente',
     description: 'Chocolate de metate 70 %, leche entera y una pizca de canela.',
     price: 52,
-    image: hotChocolateImg,
+    image: photoImages.chocolateCaliente,
+    svgImage: hotChocolateImg,
     badge: null,
     tags: ['Dulce', 'Sin café'],
     featured: false,
@@ -280,7 +328,8 @@ export const products = [
     name: 'Frappé Oreo',
     description: 'Blend de café, leche y galleta Oreo, corona de crema y lluvia de galleta.',
     price: 68,
-    image: frappeImg,
+    image: photoImages.frappeOreo,
+    svgImage: frappeImg,
     badge: 'Más vendido',
     tags: ['Helado', 'Dulce'],
     featured: true,
@@ -302,7 +351,8 @@ export const products = [
     name: 'Frappé caramelo salado',
     description: 'Café frío batido con caramelo salado, sal de mar y crema batida.',
     price: 72,
-    image: frappeImg,
+    image: photoImages.frappeCaramelo,
+    svgImage: frappeImg,
     badge: 'Nuevo',
     tags: ['Helado', 'Caramelo'],
     featured: true,
@@ -324,7 +374,8 @@ export const products = [
     name: 'Milkshake de fresa',
     description: 'Fresa natural, helado de vainilla y leche fría. Sin saborizantes.',
     price: 62,
-    image: milkshakeImg,
+    image: photoImages.milkshakeFresa,
+    svgImage: milkshakeImg,
     badge: null,
     tags: ['Helado', 'Sin café'],
     featured: false,
@@ -346,7 +397,8 @@ export const products = [
     name: 'Limonada de fresa',
     description: 'Limonada recién exprimida con puré de fresa y hielo frappé.',
     price: 48,
-    image: lemonadeImg,
+    image: photoImages.limonadaFresa,
+    svgImage: lemonadeImg,
     badge: null,
     tags: ['Refrescante', 'Sin café'],
     featured: false,
@@ -367,7 +419,8 @@ export const products = [
     name: 'Rebanada de chocolate',
     description: 'Tres capas de bizcocho húmedo, ganache semiamargo y sal de mar.',
     price: 65,
-    image: cakeImg,
+    image: photoImages.pastelChocolate,
+    svgImage: cakeImg,
     badge: 'Hecho en casa',
     tags: ['Chocolate', 'Para compartir'],
     featured: true,
@@ -387,7 +440,8 @@ export const products = [
     name: 'Cheesecake de frutos rojos',
     description: 'Base de galleta mantequillada, queso crema batido y coulis de berries.',
     price: 70,
-    image: cheesecakeImg,
+    image: photoImages.cheesecakeFrutos,
+    svgImage: cheesecakeImg,
     badge: 'Favorito',
     tags: ['Frío', 'Frutos rojos'],
     featured: true,
@@ -404,7 +458,8 @@ export const products = [
     name: 'Brownie con helado',
     description: 'Brownie tibio de chocolate 70 % con bola de vainilla y caramelo.',
     price: 62,
-    image: brownieImg,
+    image: photoImages.brownieHelado,
+    svgImage: brownieImg,
     badge: 'Tibio',
     tags: ['Chocolate', 'Con helado'],
     featured: false,
@@ -423,7 +478,8 @@ export const products = [
     name: 'Flan napolitano',
     description: 'Receta de la abuela: vainilla, queso crema y caramelo quemado.',
     price: 45,
-    image: flanImg,
+    image: photoImages.flanNapolitano,
+    svgImage: flanImg,
     badge: null,
     tags: ['Clásico', 'Frío'],
     featured: false,
@@ -440,7 +496,8 @@ export const products = [
     name: 'Tarta de limón',
     description: 'Curd de limón amarillo, merengue tostado y base de sablé.',
     price: 60,
-    image: cakeImg,
+    image: photoImages.tartaLimon,
+    svgImage: cakeImg,
     badge: null,
     tags: ['Ácido', 'Frío'],
     featured: false,
@@ -457,7 +514,8 @@ export const products = [
     name: 'Waffle clásico',
     description: 'Waffle belga crujiente con mantequilla, azúcar glass y miel de abeja.',
     price: 68,
-    image: waffleImg,
+    image: photoImages.waffleClasico,
+    svgImage: waffleImg,
     badge: null,
     tags: ['Caliente', 'Para compartir'],
     featured: false,
@@ -476,7 +534,8 @@ export const products = [
     name: 'Waffle Nutella & fresa',
     description: 'Nuestra insignia: Nutella tibia, fresa en láminas y crema batida.',
     price: 82,
-    image: waffleImg,
+    image: photoImages.waffleNutella,
+    svgImage: waffleImg,
     badge: 'Insignia',
     tags: ['Caliente', 'Dulce'],
     featured: true,
@@ -495,7 +554,8 @@ export const products = [
     name: 'Crepa de cajeta',
     description: 'Crepa delgada rellena de cajeta quemada y nuez tostada.',
     price: 75,
-    image: crepeImg,
+    image: photoImages.crepaCajeta,
+    svgImage: crepeImg,
     badge: null,
     tags: ['Caliente', 'Cajeta'],
     featured: false,
@@ -514,7 +574,8 @@ export const products = [
     name: 'Matcha latte frío',
     description: 'Matcha ceremonial batido a mano con leche fría y hielo cristalino.',
     price: 65,
-    image: matchaImg,
+    image: photoImages.matchaFrio,
+    svgImage: matchaImg,
     badge: 'Vegano opcional',
     tags: ['Frío', 'Matcha'],
     featured: false,
@@ -535,7 +596,8 @@ export const products = [
     name: 'Chai latte',
     description: 'Mezcla de especias de la casa, té negro y leche vaporizada.',
     price: 58,
-    image: latteImg,
+    image: photoImages.chaiLatte,
+    svgImage: latteImg,
     badge: null,
     tags: ['Especiado', 'Caliente'],
     featured: false,
@@ -556,7 +618,8 @@ export const products = [
     name: 'Té de frutos rojos',
     description: 'Infusión de hibisco, frambuesa y mora. Servido en tetera individual.',
     price: 42,
-    image: teaImg,
+    image: photoImages.teFrutosRojos,
+    svgImage: teaImg,
     badge: null,
     tags: ['Sin cafeína', 'Caliente'],
     featured: false,
