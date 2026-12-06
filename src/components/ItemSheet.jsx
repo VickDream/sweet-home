@@ -108,8 +108,14 @@ function ItemSheetPanel({ product, onClose, onAdd, suspended = false }) {
       : null;
     const milkDelta = milk?.priceDelta || 0;
 
-    const freeToppings = modifiers.toppings.freeCount || 0;
-    const freeSyrups = modifiers.syrups.freeCount || 0;
+    const freeToppings =
+      product.freeToppings !== undefined
+        ? product.freeToppings
+        : modifiers.toppings.freeCount || 0;
+    const freeSyrups =
+      product.freeSyrups !== undefined
+        ? product.freeSyrups
+        : modifiers.syrups.freeCount || 0;
 
     const toppings = selection.toppingIds.reduce(
       (sum, id, index) =>
@@ -341,14 +347,17 @@ function ItemSheetPanel({ product, onClose, onAdd, suspended = false }) {
                   <span className="itemsheet__legend-hint">
                     Hasta{" "}
                     {product.maxToppings || modifiers.toppings.options.length}
-                    {modifiers.toppings.freeCount
-                      ? ` · ${modifiers.toppings.freeCount} incluido`
+                    {(product.freeToppings ?? modifiers.toppings.freeCount)
+                      ? ` · ${product.freeToppings ?? modifiers.toppings.freeCount} incluido${(product.freeToppings ?? modifiers.toppings.freeCount) > 1 ? "s" : ""}`
                       : ""}
                   </span>
                 </legend>
                 <div className="itemsheet__grid-options">
                   {modifiers.toppings.options.map((option) => {
                     const selected = selection.toppingIds.includes(option.id);
+                    const isIncluded =
+                      (product.freeToppings ?? modifiers.toppings.freeCount ?? 0) >=
+                      (product.maxToppings || 1);
                     return (
                       <button
                         key={option.id}
@@ -373,7 +382,9 @@ function ItemSheetPanel({ product, onClose, onAdd, suspended = false }) {
                           {option.label}
                         </span>
                         <span className="itemsheet__tile-price">
-                          {formatDelta(option.priceDelta) || "Gratis"}
+                          {isIncluded
+                            ? "Incluido"
+                            : formatDelta(option.priceDelta) || "Gratis"}
                         </span>
                         <span
                           className="itemsheet__tile-check"
@@ -397,25 +408,35 @@ function ItemSheetPanel({ product, onClose, onAdd, suspended = false }) {
                   </span>
                   <span className="itemsheet__legend-hint">
                     Hasta {product.maxSyrups || modifiers.syrups.options.length}
+                    {(product.freeSyrups ?? modifiers.syrups.freeCount)
+                      ? ` · ${product.freeSyrups ?? modifiers.syrups.freeCount} incluido${(product.freeSyrups ?? modifiers.syrups.freeCount) > 1 ? "s" : ""}`
+                      : ""}
                   </span>
                 </legend>
                 <div className="itemsheet__chips">
-                  {modifiers.syrups.options.map((option) => (
-                    <button
-                      key={option.id}
-                      type="button"
-                      className="chip"
-                      aria-pressed={selection.syrupIds.includes(option.id)}
-                      onClick={() =>
-                        toggleList("syrupIds", option.id, product.maxSyrups)
-                      }
-                    >
-                      {option.label}
-                      <span className="chip__meta">
-                        {formatDelta(option.priceDelta) || "Gratis"}
-                      </span>
-                    </button>
-                  ))}
+                  {modifiers.syrups.options.map((option) => {
+                    const isIncluded =
+                      (product.freeSyrups ?? modifiers.syrups.freeCount ?? 0) >=
+                      (product.maxSyrups || 1);
+                    return (
+                      <button
+                        key={option.id}
+                        type="button"
+                        className="chip"
+                        aria-pressed={selection.syrupIds.includes(option.id)}
+                        onClick={() =>
+                          toggleList("syrupIds", option.id, product.maxSyrups)
+                        }
+                      >
+                        {option.label}
+                        <span className="chip__meta">
+                          {isIncluded
+                            ? "Incluido"
+                            : formatDelta(option.priceDelta) || "Gratis"}
+                        </span>
+                      </button>
+                    );
+                  })}
                 </div>
               </fieldset>
             )}

@@ -74,8 +74,14 @@ export function computeUnitPrice(item) {
     0,
   )
 
-  const freeToppings = modifierConfig.toppings.freeCount || 0
-  const freeSyrups = modifierConfig.syrups.freeCount || 0
+  const freeToppings =
+    product.freeToppings !== undefined
+      ? product.freeToppings
+      : modifierConfig.toppings.freeCount || 0
+  const freeSyrups =
+    product.freeSyrups !== undefined
+      ? product.freeSyrups
+      : modifierConfig.syrups.freeCount || 0
 
   const toppingsDelta = (item.toppingIds || []).reduce(
     (sum, id, index) =>
@@ -299,17 +305,24 @@ export function useCart() {
       deliveryFee = mode.freeOver && subtotal >= mode.freeOver ? 0 : mode.fee
     }
 
-    const freeToppings = modifierConfig.toppings.freeCount || 0
-    const freeSyrups = modifierConfig.syrups.freeCount || 0
     const savings = roundMoney(
       state.items.reduce((sum, item) => {
+        const prod = productById.get(item.productId) || {}
+        const freeT =
+          prod.freeToppings !== undefined
+            ? prod.freeToppings
+            : modifierConfig.toppings.freeCount || 0
+        const freeS =
+          prod.freeSyrups !== undefined
+            ? prod.freeSyrups
+            : modifierConfig.syrups.freeCount || 0
         const toppingSaved = (item.toppingIds || [])
-          .slice(0, freeToppings)
+          .slice(0, freeT)
           .reduce((acc, id) => acc + priceOfOption(toppingOptions, id), 0)
         const syrupSaved = (item.syrupIds || [])
-          .slice(0, freeSyrups)
+          .slice(0, freeS)
           .reduce((acc, id) => acc + priceOfOption(syrupOptions, id), 0)
-        return sum + toppingSaved + syrupSaved
+        return sum + (toppingSaved + syrupSaved) * item.quantity
       }, 0),
     )
 

@@ -143,12 +143,16 @@ export function MenuPage() {
           </a>
 
           <nav className="menu-header__nav" aria-label="Accesos del menú">
-            <button type="button" className="menu-header__link" onClick={() => scrollToCategory('postres')}>
-              Postres
-            </button>
-            <button type="button" className="menu-header__link" onClick={() => scrollToCategory('cafes')}>
-              Cafés
-            </button>
+            {categories.slice(0, 2).map((cat) => (
+              <button
+                key={cat.id}
+                type="button"
+                className="menu-header__link"
+                onClick={() => scrollToCategory(cat.id)}
+              >
+                {cat.name}
+              </button>
+            ))}
             {/* <a className="menu-header__link" href={contact.instagramUrl} target="_blank" rel="noopener noreferrer">
               <Icon name="instagram" size={16} strokeWidth={1.9} />
               <span className="sr-only">Instagram</span>
