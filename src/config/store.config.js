@@ -105,7 +105,7 @@ export const photoImages = {
    1. Identidad del negocio
    -------------------------------------------------------------------------- */
 export const store = {
-  id: 'sweet-home',
+  id: 'sweet-munchies',
   name: 'Sweet Munchies',
   legalName: 'Sweet Munchies Cafetería & Postres',
   tagline: 'Café de especialidad, postres de casa y un rincón para quedarte.',
@@ -113,7 +113,7 @@ export const store = {
   currency: 'MXN',
   locale: 'es-MX',
   timeZone: 'America/Mexico_City',
-  storageKey: 'sweet-home:cart:v1',
+  storageKey: 'sweet-munchies:cart:v1',
 }
 
 /* --------------------------------------------------------------------------
@@ -125,9 +125,9 @@ export const contact = {
   phoneDisplay: '+52 1 55 1234 5678',
   instagram: '@sweethome.cafe',
   instagramUrl: 'https://instagram.com/sweethome.cafe',
-  email: 'hola@sweethome.cafe',
+  // email: 'hola@sweethome.cafe',
   address: 'Av. Plaza Zamarrero 142, Local 3 · Col. Centro',
-  mapsUrl: 'https://maps.google.com/?q=Plaza+Zamarrero',
+  mapsUrl: 'https://maps.app.goo.gl/cxXxLAdtmEeSeAVU7',
   hours: [
     { days: 'Jueves a Domingo', time: '6:00PM – 23:00PM' }
   ],
